@@ -8,7 +8,7 @@ class Validator(ABC):
 class EmailValidator(Validator):
 
     def validate(self, text : str):
-        return "Email Validator" if "@" in text and "." in text else "Input entered is not a email"
+        return "Email is valid" if "@" in text and "." in text else "Email entered is not  valid "
 
 class PasswordValidator(Validator):
     min_length = 8
@@ -52,7 +52,7 @@ class RegisterService():
 if __name__ == "__main__":
 
     reg_service1 = RegisterService(EmailValidator())
-    reg_service1.register("fasiljj11@gmail.com")
+    reg_service1.register("fasiljj11@gmailcom")
 
     reg_service2 = RegisterService(PasswordValidator())
     reg_service2.register("Fasil31")
