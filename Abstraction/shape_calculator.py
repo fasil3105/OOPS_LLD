@@ -6,16 +6,16 @@ class Shape(ABC):
     def __init__(self, name : str):
         self._shape_name = name
 
-    @abstractmethod
+    
     def area(self):
-        pass
+        return 0 
 
-    @abstractmethod
+    
     def perimeter(self):
-        pass
+        return 0
 
     def describe(self):
-        print(f'Shape : {self._shape_name}, Area : {self.area()}, Perimeter: {self.perimeter()}')
+        print(f'Shape : {self._shape_name}, Area : {self.area():.2f}, Perimeter: {self.perimeter():.2f}')
 
 class Circle(Shape):
 
@@ -25,11 +25,11 @@ class Circle(Shape):
 
     def area(self) -> float:
 
-        return   f"{math.pi * self._radius**2:.2f}"
+        return   math.pi * self._radius**2
 
     def perimeter(self) -> float:
 
-        return f"{2 * math.pi * self._radius:.2f}"
+        return 2 * math.pi * self._radius
 
 class Rectangle(Shape):
 
